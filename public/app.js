@@ -89,14 +89,26 @@ const stockData = await stockResponse.json();
 
 console.log("Stock data:", stockData);
 
+
+
+            
         if (quantity > stockData.quantity) {
 
-            formMessage.textContent =
-                `Sorry, only ${stockData.quantity} butterflies are currently available.`;
+    if (stockData.quantity === 0) {
+        formMessage.textContent =
+            "Sorry, no butterflies currently available. Preorders are welcome! Please contact us by email to arrange an advance booking.";
+    } else {
+        formMessage.textContent =
+            `Sorry, only ${stockData.quantity} butterflies are currently available.`;
+    }
 
-            return;
-        }
+    return;
+}
 
+
+
+
+            
         const formData = new FormData(form);
 
         // Send to Formspree
